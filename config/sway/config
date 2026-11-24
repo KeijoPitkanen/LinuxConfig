@@ -82,10 +82,13 @@ exec_always {
 }
 # Notifications via dunst
 exec_always --no-startup-id dunst -config ~/.config/dunst/dunstrc 
+# Polkit authentication agent (password prompts for admin actions)
+exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
 # Disable screensaver
 exec --no-startup-id xset s off -dpms
 # On login start programs
-exec_always --no-startup-id swaymsg  exec kitty
+# Terminals on ws1, Firefox on ws2/ws5, WhatsApp Web on ws7
+exec ~/.config/sway/startup-layout.sh
 exec_always --no-startup-id /opt/piavpn/bin/pia-client
 exec_always --no-startup-id swaymsg exec steam
 exec_always --no-startup-id swaymsg exec spotify
@@ -170,7 +173,7 @@ bindsym $mod+Space exec --no-startup-id rofi -show window -show-icons
 bindsym $mod+Return exec kitty
 #  Screenshots in files
 set $SWAY_SCREENSHOT_DIR /home/skula/Pictures/Screenshots
-bindsym Print exec sway-screenshot -m region;
+bindsym Print exec sway-screenshot -m region -o $SWAY_SCREENSHOT_DIR
 #Shortcut for Lockscreen
 bindsym $mod+Escape exec swaylock 
 #Key bindings for Media control keys

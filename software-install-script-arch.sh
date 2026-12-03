@@ -1,5 +1,6 @@
 declare -A packages=(
   [bleachbit]="system cleaner"
+  [blueman]="bluetooth manager"
   [calcurse]="terminal calendar"
   [fastfetch]="terminal system info tool"
   [fzf]="fuzzy finder"
@@ -37,6 +38,7 @@ declare -A packages=(
 
 declare -A yay_packages=(
   [extension-manager]="3rd party software for installing gnome extenssions"
+  [magicq]="Chamsys lighting software for show lights"
   [mission-center]="system monitor utility"
   [onlyoffice-bin]="office suite"
   [popsicle]="USB flashing tool"
